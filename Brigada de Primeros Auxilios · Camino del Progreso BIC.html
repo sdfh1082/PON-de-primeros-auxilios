@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brigada de Primeros Auxilios · Camino del Progreso BIC</title>
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#0f2230;--mut:#5a6b78;--line:#d5dde3;--red:#d4202c;--redbg:#fde8ea;--yel:#e9a400;--yelbg:#fff3d1;--grn:#1f8a52;--grnbg:#dff3e7;--blu:#14507a;--bar:#0f2230;--barink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141b;--card:#142230;--ink:#eef3f6;--mut:#9fb0bc;--line:#26394a;--redbg:#3b1519;--yelbg:#3a2f0c;--grnbg:#0f3322;--blu:#7fbfe8;--bar:#05090c}}
+:root[data-theme="dark"]{--bg:#0b141b;--card:#142230;--ink:#eef3f6;--mut:#9fb0bc;--line:#26394a;--redbg:#3b1519;--yelbg:#3a2f0c;--grnbg:#0f3322;--blu:#7fbfe8;--bar:#05090c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bar);color:var(--barink);padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{font-size:15px;margin:0;flex:1;font-weight:700;line-height:1.2}
+header small{display:block;font-weight:400;opacity:.7;font-size:12px}
+#chip{font-variant-numeric:tabular-nums;background:var(--red);padding:5px 10px;border-radius:99px;font-weight:700;font-size:14px;display:none;border:0;color:#fff}
+main{max-width:640px;margin:0 auto;padding:14px}
+h2{font-size:22px;margin:4px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 16px;font-weight:700;color:#fff;background:var(--blu);min-height:52px}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.red{background:var(--red)}button.grn{background:var(--grn)}button.yel{background:var(--yel);color:#1a1200}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.sos{width:100%;font-size:26px;padding:26px 16px;background:var(--red);border-radius:18px;box-shadow:0 6px 0 #8f1119}
+.sos:active{transform:translateY(4px);box-shadow:0 2px 0 #8f1119}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:left;padding:14px;font-weight:600}
+.tile b{display:block;font-size:20px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bar);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:transparent;color:#cfdbe3;padding:6px 2px;font-size:12px;min-height:50px;border-radius:10px;font-weight:600}
+nav button span{display:block;font-size:20px}
+nav button.on{background:#ffffff1f;color:#fff}
+.stepno{font-size:14px;color:var(--mut);font-weight:700}
+.big{font-size:24px;font-weight:800;line-height:1.25;margin:6px 0 12px}
+ul{padding-left:20px;margin:6px 0 10px}li{margin-bottom:5px}
+.no{background:var(--redbg);border-left:6px solid var(--red);padding:10px 12px;border-radius:8px;margin:10px 0}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--grn)}
+.sem{border-radius:16px;padding:20px;text-align:center;margin:10px 0}
+.sem.r{background:var(--red);color:#fff}.sem.y{background:var(--yelbg);border:3px solid var(--yel)}.sem.g{background:var(--grnbg);border:3px solid var(--grn)}
+.sem .big{font-size:28px}
+.beat{width:150px;height:150px;border-radius:50%;margin:10px auto;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;transition:transform .08s}
+.beat.p{transform:scale(1.14)}
+input,textarea,select{font:inherit;width:100%;padding:11px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px}
+.log li{list-style:none;border-bottom:1px solid var(--line);padding:6px 0}.log{padding:0}.log time{font-weight:700;font-variant-numeric:tabular-nums;margin-right:8px;color:var(--blu)}
+.disc{font-size:12px;color:var(--mut);text-align:center;margin:16px 0 0}
+dialog{border:0;border-radius:18px;padding:0;width:min(92vw,420px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.cm{padding:20px;text-align:center}
+.cm .num{font-size:34px;font-weight:800}
+.sim{background:var(--yelbg);border:2px dashed var(--yel);border-radius:10px;padding:8px;font-weight:700;font-size:14px;margin:10px 0}
+.dots::after{content:"";animation:d 1.2s steps(4) infinite}
+@keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.script{text-align:left;font-size:15px;background:var(--bg);padding:10px 12px;border-radius:10px;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.dots::after{animation:none;content:"..."}.beat{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>Brigada de Primeros Auxilios<small>Camino del Progreso BIC · CP-GTH-PON-01 v0.1</small></h1><button id="chip" onclick="go('log')" aria-label="Cronómetro del evento">0:00</button></header>
+<main id="m"></main>
+<nav id="nav"></nav>
+
+<dialog id="cd"><div class="cm" id="cdb"></div></dialog>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var ev={start:null,log:[],sample:{}},tm=null,view='home',pas=0,tri=0,metro=null;
+var TABS=[['home','🏠','Inicio'],['pas','🚨','PAS'],['tri','🚦','Gravedad'],['pro','📋','Casos'],['rcp','❤️','RCP'],['log','📝','Registro'],['dir','📞','Directorio']];
+
+function fmt(s){var m=Math.floor(s/60);return m+':'+('0'+(s%60)).slice(-2)}
+function now(){return new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function startEv(){if(ev.start)return;ev.start=Date.now();addLog('Evento iniciado');tm=setInterval(tick,1000);tick()}
+function tick(){var c=$('chip');c.style.display='block';c.textContent='⏱ '+fmt(Math.floor((Date.now()-ev.start)/1000))}
+function addLog(t){startEv_guard();ev.log.push({t:t,at:now(),el:ev.start?fmt(Math.floor((Date.now()-ev.start)/1000)):'0:00'})}
+function startEv_guard(){}
+function resetEv(){if(!confirm('¿Cerrar y borrar este evento? Copia el registro antes.'))return;clearInterval(tm);ev={start:null,log:[],sample:{}};$('chip').style.display='none';go('home')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- Llamada SIMULADA ---------- */
+function callSim(name,num){
+ var guion=name.indexOf('123')>-1?'<div class="script"><b>Diga:</b><br>1. Qué pasó.<br>2. Dirección exacta con una referencia.<br>3. Cuántas víctimas y su estado.<br>4. Su nombre y teléfono.<br><b>No cuelgue</b> hasta que el operador lo indique.</div>':'';
+ $('cdb').innerHTML='<p class="mut">Llamando a</p><div class="num">'+esc(name)+'</div><p class="num" style="font-size:22px">'+esc(num)+'</p><p class="dots" style="font-size:20px;font-weight:700">Llamando</p><div class="sim">SIMULACIÓN · no se está haciendo ninguna llamada real. Marque desde su teléfono.</div>'+guion+'<div class="row"><button class="red" onclick="$(\'cd\').close()">Colgar</button><button class="grn" onclick="addLog(\'Se llamó a: '+esc(name)+'\');$(\'cd\').close()">Ya llamé</button></div>';
+ $('cd').showModal();
+}
+
+/* ---------- Datos ---------- */
+var PASS=[
+['Proteger','Asegure la escena',['Mire antes de acercarse: tráfico, multitud agitada, agresión, fuego, aceite caliente, gas, cables.','Póngase guantes y tapabocas.','Si hay riesgo grave, NO entre: aleje a la gente y pida ayuda por la 123.'],'No mueva a la víctima salvo peligro inminente.'],
+['Avisar','Active la cadena de emergencia',['Avise al jefe de brigada o líder de equipo.','Si hay criterio de gravedad, llame a la 123 (mejor que lo haga otra persona).','Designe a alguien que reciba la ambulancia y avise al contacto de emergencia.'],'No cuelgue hasta que el operador lo indique.','call'],
+['Socorrer · primaria','Salve la vida',['Preséntese: “Soy brigadista capacitado, ¿me permite ayudarle?”','¿Responde? ¿Respira normal? ¿Hay hemorragia grave?','Si no responde ni respira normal: RCP y DEA.','Controle hemorragias, mantenga la vía aérea abierta y abríguelo.'],'Si rechaza la ayuda: respételo, deje constancia y llame a la 123 si hay riesgo vital.','rcp'],
+['Socorrer · secundaria','Revise de cabeza a pies (SAMPLE)',['Síntomas · Alergias · Medicamentos','Patologías previas · Última comida','Qué ocurrió antes del evento','Vigile respiración, color de piel y conciencia cada pocos minutos.'],'No dé medicamentos. Solo apoye la medicación prescrita a la propia persona.','sample'],
+['Entregar y acompañar','Nadie queda solo',['Dé a los paramédicos un resumen verbal y el registro.','Colaborador: acompáñelo a la IPS y avise a Talento Humano.','Usuario: avise a su contacto de emergencia.','Registre el evento hoy mismo (pestaña Registro).'],'No tome fotos ni videos. Proteja su intimidad.','log']
+];
+var CRIT=[
+['¿Responde cuando le habla o le toca el hombro?','no'],['¿Respira normal?','no'],
+['¿Hemorragia que no se controla?','si'],['¿Dolor u opresión en el pecho, o señales de ACV (cara caída, brazo débil, habla confusa)?','si'],
+['¿Trauma de cabeza, cuello o columna, o sospecha de fractura abierta?','si'],['¿Convulsión de más de 5 minutos o repetida?','si'],
+['¿Quemadura extensa, de cara, manos o genitales, eléctrica o química?','si'],['¿Reacción alérgica grave, intoxicación o atragantamiento que no se resuelve?','si'],
+['¿Accidente de tránsito con heridos, violencia con lesionados, parto inminente o ideas de quitarse la vida?','si'],
+['¿Herida que podría necesitar sutura, sospecha de esguince o fractura, quemadura mediana, dolor intenso o mordedura?','mod']];
+var PRO=[
+['🩸','Hemorragia',['Póngase guantes. Presione directo sobre la herida con gasa o tela limpia.','Mantenga la presión sin levantar; si se empapa, ponga otra encima.','Eleve la extremidad si no hay fractura.','Venda firme sin cortar la circulación. Llame a la 123 si no cede.'],'No retire objetos clavados ni lave heridas profundas.'],
+['🔥','Quemadura (aceite, calor)',['Aleje del foco de calor con seguridad.','Agua fresca (no helada) 10 a 20 minutos.','Retire anillos o ropa no pegada antes de que se hinche.','Cubra con apósito de hidrogel o gasa limpia, sin apretar.'],'No use hielo, mantequilla ni pasta dental. No reviente ampollas. Cara, manos, genitales o extensa: 123.'],
+['☀️','Golpe de calor',['Lleve a la sombra y retire ropa excesiva.','Enfríe: paños húmedos en cuello, axilas e ingle; abanique.','Si está consciente y alerta, dé sorbos de agua o sales de rehidratación.','Si está confuso, no responde o convulsiona: 123.'],'No dé líquidos a quien no esté plenamente consciente.'],
+['😮‍💨','Atragantamiento (adulto)',['Pregunte: “¿Se está atragantando?” Si puede toser, anímelo a toser.','Si no puede toser ni hablar: 5 golpes fuertes en la espalda.','Luego 5 compresiones abdominales (Heimlich). Repita.','Si pierde el conocimiento: 123 y RCP.'],'No dé golpes si tose con fuerza. En lactantes y niños el método cambia: use el curso de RCP.'],
+['⚡','Convulsión',['Anote la hora de inicio (use el cronómetro).','Despeje el área y proteja la cabeza con algo blando.','Al terminar, póngalo de lado y verifique que respira.','Llame a la 123 si dura más de 5 minutos, se repite o hay lesión.'],'No lo sujete. No meta nada en su boca.'],
+['🐝','Reacción alérgica grave',['Pregunte si tiene autoinyector de epinefrina prescrito.','Llame a la 123 de inmediato.','Ayúdele a usar SU autoinyector si lo tiene.','Acuéstelo con piernas elevadas, o sentado si le cuesta respirar.'],'No dé medicamentos ni comida.'],
+['💬','Crisis emocional (PAP)',['Lleve a la persona a un lugar tranquilo y seguro.','Observe, escuche sin juzgar y deje que hable a su ritmo.','Respire con ella, lento. Pregunte qué necesita.','Conecte con su contacto de apoyo o con un profesional.'],'Si hay ideas de quitarse la vida: no la deje sola y llame a la 123 (Bogotá: línea 106).'],
+['🦴','Caída o trauma',['Pregunte dónde le duele sin hacerlo mover.','Si hay golpe en cabeza, cuello o espalda, mantenga la cabeza quieta con sus manos.','Inmovilice lo lesionado en la posición hallada; hielo envuelto en tela.','Vigile conciencia y respiración hasta que llegue ayuda.'],'No lo levante ni lo mueva sin necesidad. No lo traslade en vehículo particular.'],
+['😵','Desmayo / mareo',['Acueste a la persona y eleve las piernas.','Afloje ropa ajustada y dé aire.','Verifique que respira.','Si no reacciona en 1 minuto: 123.'],'No le dé de comer ni beber hasta que esté totalmente despierta.']
+];
+var DIR=[['Línea 123 (NUSE)','123'],['Bomberos','119'],['Cruz Roja Colombiana','132'],['Defensa Civil','144'],['Salud mental Bogotá','106'],['ARL','Configurar número'],['Coordinador de la brigada','Configurar número'],['Contacto de emergencia','Según ficha']];
+
+/* ---------- Vistas ---------- */
+function go(v){view=v;stopMetro();render();window.scrollTo(0,0)}
+function render(){
+ $('nav').innerHTML=TABS.map(function(t){return '<button class="'+(t[0]==view?'on':'')+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('');
+ var h='';
+ if(view=='home')h=vHome();else if(view=='pas')h=vPas();else if(view=='tri')h=vTri();else if(view=='pro')h=vPro();else if(view=='rcp')h=vRcp();else if(view=='log')h=vLog();else h=vDir();
+ $('m').innerHTML=h+'<p class="disc">Apoyo para la brigada. No reemplaza la atención médica ni el criterio del brigadista. Contenido pendiente de validación por la ARL o el médico del SG-SST.</p>';
+}
+function vHome(){return '<button class="sos" onclick="startEv();pas=0;go(\'pas\')">🚨 EMERGENCIA<br><small style="font-size:15px;font-weight:600">Iniciar guía y cronómetro</small></button><div class="grid" style="margin:14px 0"><button class="tile red" style="background:var(--red);color:#fff;border:0" onclick="callSim(\'Línea 123\',\'123\')"><b>123</b>Llamar</button><button class="tile" onclick="callSim(\'ARL\',\'Número de la ARL\')"><b>ARL</b>Llamar</button></div><div class="grid"><button class="tile" onclick="go(\'tri\')"><b>🚦 ¿Qué tan grave?</b>Preguntas sí/no</button><button class="tile" onclick="go(\'rcp\')"><b>❤️ RCP</b>Metrónomo</button><button class="tile" onclick="go(\'pro\')"><b>📋 Casos</b>9 protocolos</button><button class="tile" onclick="go(\'log\')"><b>📝 Registro</b>Anexo C</button></div><div class="card" style="margin-top:14px"><h3>Antes de actuar</h3><p>Proteja la escena, póngase guantes y pida permiso. Ante la duda, se llama a la 123.</p></div>'}
+function vPas(){var s=PASS[pas],x='<div class="stepno">Paso '+(pas+1)+' de '+PASS.length+'</div><div class="bar"><i style="width:'+((pas+1)/PASS.length*100)+'%"></i></div><h2>'+s[0]+'</h2><div class="big">'+s[1]+'</div><div class="card"><ul>'+s[2].map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div><div class="no"><b>Importante:</b> '+s[3]+'</div>';
+ if(s[4]=='call')x+='<div class="row" style="margin-bottom:10px"><button class="red" onclick="callSim(\'Línea 123\',\'123\')">Llamar 123</button><button onclick="callSim(\'ARL\',\'Número de la ARL\')">Llamar ARL</button></div>';
+ if(s[4]=='rcp')x+='<button class="red" style="width:100%;margin-bottom:10px" onclick="go(\'rcp\')">Abrir RCP con metrónomo</button>';
+ if(s[4]=='sample')x+='<button style="width:100%;margin-bottom:10px" onclick="go(\'log\')">Llenar ficha SAMPLE</button>';
+ if(s[4]=='log')x+='<button class="grn" style="width:100%;margin-bottom:10px" onclick="go(\'log\')">Ir al registro</button>';
+ x+='<div class="row"><button class="ghost" onclick="if(pas>0){pas--;render()}">Atrás</button><button onclick="if(pas<PASS.length-1){pas++;render();window.scrollTo(0,0)}else{go(\'log\')}">'+(pas<PASS.length-1?'Siguiente':'Terminar')+'</button></div>';return x}
+function vTri(){
+ if(tri>=CRIT.length)return '<h2>Resultado</h2><div class="sem g"><div class="big">🟢 LEVE</div><p>Atienda en el sitio, registre y recomiende valoración médica si los síntomas persisten.</p></div><button style="width:100%" onclick="tri=0;render()">Evaluar de nuevo</button>';
+ var q=CRIT[tri];return '<div class="stepno">Pregunta '+(tri+1)+' de '+CRIT.length+'</div><div class="bar"><i style="width:'+((tri+1)/CRIT.length*100)+'%"></i></div><div class="big">'+q[0]+'</div><div class="row"><button class="grn" style="font-size:22px;padding:24px" onclick="ans(\'si\')">Sí</button><button class="ghost" style="font-size:22px;padding:24px" onclick="ans(\'no\')">No</button></div>'+(tri?'<p style="margin-top:12px"><button class="ghost" onclick="tri--;render()">Atrás</button></p>':'')}
+function ans(a){var q=CRIT[tri];if(q[1]=='mod'&&a=='si'){addLog('Gravedad: moderada');$('m').innerHTML='<h2>Resultado</h2><div class="sem y"><div class="big">🟡 MODERADO</div><p>Primeros auxilios y traslado asistido a la IPS o EPS (colaboradores: IPS de la ARL), con acompañante. Si empeora, llame a la 123.</p></div><button style="width:100%" onclick="tri=0;render()">Evaluar de nuevo</button>';return}
+ if(q[1]!='mod'&&a==q[1]){startEv();addLog('Gravedad: grave, criterio: '+q[0]);$('m').innerHTML='<div class="sem r"><div class="big">🔴 LLAME A LA 123 AHORA</div><p>Continúe la atención y no traslade por cuenta propia salvo indicación del operador.</p></div><button class="red" style="width:100%;font-size:22px" onclick="callSim(\'Línea 123\',\'123\')">Llamar 123</button><div class="row" style="margin-top:10px"><button onclick="tri=0;pas=2;go(\'pas\')">Guía de socorro</button><button onclick="go(\'rcp\')">RCP</button></div>';return}
+ tri++;render()}
+function vPro(){return '<h2>Casos frecuentes</h2>'+PRO.map(function(p,i){return '<details class="card"><summary style="font-size:19px;font-weight:700;cursor:pointer">'+p[0]+' '+p[1]+'</summary><ol style="padding-left:20px">'+p[2].map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol><div class="no"><b>NO haga:</b> '+p[3]+'</div><button class="red" onclick="callSim(\'Línea 123\',\'123\')">Llamar 123</button></details>'}).join('')}
+/* RCP */
+var cnt=0,ac=null;
+function vRcp(){return '<h2>RCP · 110 por minuto</h2><div class="card" style="text-align:center"><div class="beat" id="bt">0</div><p class="mut" id="rl">Sin respuesta y sin respiración normal: llame a la 123 y pida el DEA. Compresiones en el centro del pecho, fuertes y rápidas.</p><button class="red" id="rb" style="width:100%" onclick="toggleMetro()">Iniciar metrónomo</button></div><div class="card"><ul><li>Hunda el pecho unos 5 a 6 cm y deje que suba completo.</li><li>Si está entrenado: 30 compresiones y 2 ventilaciones.</li><li>Cuando llegue el DEA, enciéndalo y siga sus voces.</li><li>No pare hasta que llegue ayuda o la persona reaccione. Relévese si se cansa.</li></ul></div>'}
+function toggleMetro(){if(metro){stopMetro();$('rb').textContent='Iniciar metrónomo';return}
+ startEv();addLog('RCP iniciada');try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}cnt=0;$('rb').textContent='Detener';
+ metro=setInterval(function(){cnt=cnt%30+1;var b=$('bt');if(!b)return;b.textContent=cnt;b.classList.add('p');setTimeout(function(){b.classList.remove('p')},90);
+  if(cnt==30)$('rl').textContent='Ciclo completo: 2 ventilaciones si está entrenado; si no, siga comprimiendo.';else if(cnt==2)$('rl').textContent='Mantenga el ritmo. Pida el DEA.';
+  try{var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=cnt==30?660:880;g.gain.value=.25;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.06)}catch(e){}
+  if(navigator.vibrate)navigator.vibrate(30)},60000/110)}
+function stopMetro(){if(metro){clearInterval(metro);metro=null;addLog('RCP detenida')}}
+/* Registro */
+function vLog(){
+ var q=[['Síntomas','s'],['Alergias','a'],['Medicamentos','m'],['Patologías previas','p'],['Última comida','l'],['Qué ocurrió antes','e']];
+ var quick=['Escena segura','Pedí permiso','Llamé a la 123','Hemorragia controlada','Inicié RCP','DEA aplicado','Llegó la ambulancia','Avisé al contacto de emergencia'];
+ return '<h2>Registro del evento</h2><p class="mut">'+(ev.start?'Evento en curso.':'Aún no hay evento.')+' Los datos solo quedan en esta pantalla; copie el resumen antes de cerrar.</p><div class="card"><h3>Acciones rápidas</h3><div class="grid">'+quick.map(function(t){return '<button class="ghost" style="font-size:14px;padding:10px" onclick="startEv();addLog(\''+t+'\');render()">'+t+'</button>'}).join('')+'</div><input id="nt" placeholder="Otra nota" style="margin-top:10px"><button style="width:100%" onclick="var v=$(\'nt\').value.trim();if(v){startEv();addLog(v);render()}">Agregar nota</button></div><div class="card"><h3>Ficha SAMPLE</h3>'+q.map(function(f){return '<label class="mut">'+f[0]+'</label><input value="'+esc(ev.sample[f[1]]||'')+'" oninput="ev.sample[\''+f[1]+'\']=this.value">'}).join('')+'</div><div class="card"><h3>Línea de tiempo</h3><ul class="log">'+(ev.log.length?ev.log.map(function(l){return '<li><time>'+l.el+'</time>'+esc(l.t)+' <span class="mut">('+l.at+')</span></li>'}).join(''):'<li class="mut">Sin acciones todavía.</li>')+'</ul></div><div class="row"><button class="grn" onclick="copySum()">Copiar resumen</button><button class="ghost" onclick="resetEv()">Cerrar evento</button></div><p class="mut" id="cp"></p>'}
+function copySum(){var S=ev.sample,t='REGISTRO DE EVENTO · Camino del Progreso BIC\nFecha: '+new Date().toLocaleDateString('es-CO')+'\n\nLÍNEA DE TIEMPO\n'+ev.log.map(function(l){return l.el+' ('+l.at+') '+l.t}).join('\n')+'\n\nSAMPLE\nSíntomas: '+(S.s||'')+'\nAlergias: '+(S.a||'')+'\nMedicamentos: '+(S.m||'')+'\nPatologías: '+(S.p||'')+'\nÚltima comida: '+(S.l||'')+'\nAntes del evento: '+(S.e||'')+'\n\nDato sensible (Ley 1581): compártalo solo con quien deba conocerlo.';
+ var ok=false;try{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand('copy');document.body.removeChild(a)}catch(e){}
+ $('cp').textContent=ok?'Resumen copiado.':'No se pudo copiar automáticamente.'}
+function vDir(){return '<h2>Directorio de emergencias</h2><p class="mut">Valide y complete con el Anexo A. Los botones solo simulan la llamada.</p>'+DIR.map(function(d,i){return '<div class="card row" style="align-items:center"><div><b>'+d[0]+'</b><div class="mut">'+d[1]+'</div></div><button style="flex:0 0 auto" onclick="callSim(DIR['+i+'][0],DIR['+i+'][1])">Llamar</button></div>'}).join('')}
+render();
+</script>
+</body>
+</html>
